@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA Studio — Mimarlık & Tasarım</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'arch-50':  '#f5f5f5',
+            'arch-100': '#e8e8e8',
+            'arch-200': '#d0d0d0',
+            'arch-300': '#b0b0b0',
+            'arch-400': '#9e9e9e',
+            'arch-500': '#707070',
+            'arch-600': '#555555',
+            'arch-700': '#424242',
+            'arch-800': '#2a2a2a',
+            'arch-900': '#1a1a1a',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'serif'],
+            sans:  ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Fade-up animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navbar scroll effect */
+    #navbar {
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(26,26,26,0.97);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.25);
+    }
+
+    /* Portfolio overlay */
+    .portfolio-card .overlay {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .portfolio-card:hover .overlay {
+      opacity: 1;
+    }
+    .portfolio-card img {
+      transition: transform 0.55s ease;
+    }
+    .portfolio-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10,10,10,0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox.active { display: flex; }
+
+    /* Testimonial track */
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    /* Counter animation */
+    .counter-num {
+      display: inline-block;
+    }
+
+    /* Filter pill active */
+    .filter-btn.active {
+      background: #1a1a1a;
+      color: #f5f5f5;
+    }
+
+    /* Cursor dot */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: #9e9e9e;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+  </style>
